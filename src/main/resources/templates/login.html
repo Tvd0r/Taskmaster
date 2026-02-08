@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login - TaskMaster</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 3rem;
+            width: 100%;
+            max-width: 420px;
+            transition: transform 0.3s;
+        }
+
+        .glass-card:hover { transform: translateY(-5px); }
+
+        .form-control {
+            background: #f8f9fa;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .form-control:focus {
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(35, 166, 213, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #23a6d5, #23d5ab);
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(35, 213, 171, 0.4);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #1a8ab3, #1ea886);
+            transform: scale(1.02);
+        }
+
+        .brand-icon { font-size: 3rem; color: #23a6d5; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<div class="glass-card text-center">
+    <i class="bi bi-layers-half brand-icon"></i>
+    <h2 class="fw-bold mb-1">Bine ai venit!</h2>
+    <p class="text-muted mb-4 small">Loghează-te pentru a continua</p>
+
+    <div th:if="${param.error}" class="alert alert-danger rounded-3 py-2 small shadow-sm border-0">
+        <i class="bi bi-exclamation-circle me-1"></i> Credențiale incorecte.
+    </div>
+    <div th:if="${successMessage}" class="alert alert-success rounded-3 py-2 small shadow-sm border-0">
+        <i class="bi bi-check-circle me-1"></i> <span th:text="${successMessage}"></span>
+    </div>
+
+    <form th:action="@{/login}" method="post" class="text-start">
+        <div class="mb-3">
+            <label class="form-label small fw-bold text-uppercase text-muted ms-1">Username</label>
+            <div class="input-group">
+                <span class="input-group-text border-0 bg-light rounded-start-3 ps-3"><i class="bi bi-person"></i></span>
+                <input type="text" name="username" class="form-control" placeholder="Ex: student1" />
+            </div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label small fw-bold text-uppercase text-muted ms-1">Parola</label>
+            <div class="input-group">
+                <span class="input-group-text border-0 bg-light rounded-start-3 ps-3"><i class="bi bi-lock"></i></span>
+                <input type="password" name="password" class="form-control" placeholder="•••••••" />
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">INTRĂ ÎN CONT</button>
+    </form>
+
+    <div class="mt-4 pt-3 border-top">
+        <p class="small text-muted mb-0">Nu ai un cont încă?</p>
+        <a href="/register" class="text-decoration-none fw-bold" style="color: #e73c7e;">Creează unul acum</a>
+    </div>
+</div>
+</body>
+</html>

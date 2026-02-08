@@ -1,0 +1,45 @@
+# 📝 TaskMaster - Activity Management System
+
+> A robust, full-stack "Task Manager" application built with Java and Spring Boot, designed to organize personal, academic, and professional activities efficiently.
+
+
+## 📖 About the Project
+
+**TaskMaster** is a comprehensive web application that allows users to manage complex activities. Beyond a simple to-do list, it offers an interactive **Kanban Board**, productivity statistics, and an intelligent recurrence system for repetitive tasks.
+
+The project implements the **MVC** (Model-View-Controller) architecture and utilizes **Spring Security** to ensure data protection.
+
+## ✨ Key Features
+
+### 🔐 Security & User Management
+* **Secure Authentication:** User Registration and Login with password encryption using `BCrypt`.
+* **Session Management:** Secure Logout functionality that invalidates sessions, clears cookies (`JSESSIONID`), and clears browser cache using `ClearSiteDataHeaderWriter`.
+* **Route Protection:** Public access is limited to login/register, while all other resources require authentication.
+
+### 📋 Activity Management
+* **Full CRUD:** Create, Read, Update, and Delete activities.
+* **Progress Tracking:** Activities support sub-tasks (indicators); the overall progress (0-100%) is calculated automatically based on completed items.
+* **Categories:** Activities can be tagged as General, Work, School, or Personal.
+* **Smart Recurrence:** Supports Daily and Weekly recurring tasks. When a recurring activity is completed, the system automatically generates the next instance.
+
+### 📊 Visualization & Organization
+* **Dashboard:** Real-time statistics including Completion Rate, Most Complex Activity, and Soonest Deadline.
+* **Kanban Board:** A visual board separating tasks into columns: *Planned*, *In Progress*, *Suspended*, and *Done*.
+* **Filtering & Sorting:** Filter by status or sort by Deadline (Ascending/Descending) and Title.
+
+### 🎨 Modern UI/UX
+* **Dark Mode:** Persistent dark theme toggled via JavaScript and stored in `localStorage`.
+* **Responsive Design:** Built with Bootstrap 5 to work seamlessly on mobile and desktop.
+* **Interactive Elements:** Uses Flatpickr for date/time selection and Bootstrap Icons.
+
+### 🤖 Backend Automation
+* **Scheduler:** A background job (`@Scheduled`) runs every 60 seconds to check "Planned" activities. If the start time has arrived, the status is automatically updated to "In Progress".
+
+## 🛠️ Tech Stack
+
+* **Backend:** Java, Spring Boot (Web, Security, Data JPA).
+* **Frontend:** Thymeleaf (Server-side rendering), HTML5, CSS3, JavaScript.
+* **CSS Framework:** Bootstrap 5.
+* **Database:** H2 Database (In-memory, accessible via `/h2-console`).
+* **Build Tool:** Maven.
+
